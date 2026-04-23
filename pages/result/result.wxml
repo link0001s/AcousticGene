@@ -1,0 +1,80 @@
+<view class="page {{bgClass}}">
+  <view class="panel hero">
+    <text class="label">你的声学 msti-id</text>
+    <text class="dna">{{dnaId}}</text>
+  </view>
+
+  <view class="panel matrix">
+    <text class="panel-title">个人专属声学面板</text>
+
+    <view class="row">
+      <text class="name">躁动指数</text>
+      <view class="bar">
+        <view class="fill" style="width: {{energyPercent}}%;"></view>
+      </view>
+      <text class="val">{{energyPercent}}%</text>
+    </view>
+
+    <view class="row">
+      <text class="name">安静指数</text>
+      <view class="bar">
+        <view class="fill" style="width: {{quietPercent}}%;"></view>
+      </view>
+      <text class="val">{{quietPercent}}%</text>
+    </view>
+
+    <view class="row">
+      <text class="name">赛博浓度</text>
+      <view class="bar">
+        <view class="fill" style="width: {{cyberPercent}}%;"></view>
+      </view>
+      <text class="val">{{cyberPercent}}%</text>
+    </view>
+
+    <view class="row">
+      <text class="name">小众指数</text>
+      <view class="bar">
+        <view class="fill" style="width: {{nichePercent}}%;"></view>
+      </view>
+      <text class="val">{{nichePercent}}%</text>
+    </view>
+  </view>
+
+  <view class="panel match">
+    <text class="panel-title">你的msti</text>
+    <text class="msti-code">{{msti}}</text>
+    <text class="mbti-profile">对应 MBTI：{{mbtiProfile}}</text>
+    <text class="msti-narrative">{{mstiNarrative}}</text>
+    <text class="match-tip">输入好友 msti-id，测试你们的共振梯度</text>
+
+    <input
+      class="dna-input"
+      type="text"
+      maxlength="7"
+      placeholder="输入 TA 的 7 位 msti-id"
+      value="{{otherDna}}"
+      bindinput="onInputDNA"
+    />
+
+    <button class="test-btn" bindtap="testResonance">测试好友共振</button>
+
+    <view wx:if="{{matchResult}}" class="result-box">
+      <text class="grade">共振梯度：{{matchResult.grade}}%</text>
+      <text class="sim">向量相似度：{{matchResult.similarity}}%</text>
+      <text class="verdict">{{matchResult.title || matchResult.verdict}}</text>
+      <view wx:if="{{resultImageKey}}" class="result-image-wrap">
+        <image
+          class="result-image"
+          src="/assets/gallery/{{resultImageKey}}.png"
+          mode="widthFix"
+        />
+      </view>
+      <text class="story">{{matchResult.desc}}</text>
+    </view>
+  </view>
+
+  <button class="retry" bindtap="restartTest">重新测试</button>
+  <button class="gallery-btn" bindtap="openGallery">我的共振图鉴</button>
+  <button open-type="share" class="share-btn">分享给微信好友</button>
+  <text class="disclaimer">⚠︎结果仅为娱乐，切勿当真</text>
+</view>

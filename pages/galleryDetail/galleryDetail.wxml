@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="hero">
+    <text class="title">{{title}}</text>
+    <text class="tag">社交共振图鉴</text>
+  </view>
+
+  <view class="image-wrap" wx:if="{{imageSrc}}">
+    <image class="cover" src="{{imageSrc}}" mode="widthFix" binderror="onImageError" />
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">图鉴说明</text>
+    <text class="desc">{{desc}}</text>
+  </view>
+</view>

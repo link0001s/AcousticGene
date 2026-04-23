@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="hero">
+    <text class="title">社交共振图鉴</text>
+    <text class="progress">收集进度：{{unlockedCount}} / {{total}}</text>
+  </view>
+
+  <view class="grid">
+    <view
+      class="card {{item.unlocked ? 'clickable' : 'disabled'}}"
+      wx:for="{{items}}"
+      wx:key="imageKey"
+      data-index="{{index}}"
+      bindtap="onOpenItem"
+    >
+      <view class="media-wrap">
+        <image
+          class="gallery-image {{item.unlocked ? 'is-unlocked' : 'is-locked'}}"
+          src="/assets/gallery/{{item.imageKey}}.png"
+          mode="widthFix"
+        />
+
+        <view wx:if="{{item.unlocked}}" class="name-mask">
+          <text class="card-title">{{item.title}}</text>
+        </view>
+
+        <view wx:else class="locked-mask">
+          <text class="lock">🔒</text>
+          <text class="unknown">???</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

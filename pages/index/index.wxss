@@ -1,0 +1,99 @@
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 10% 0%, #1d2a4c 0%, #080d1d 45%, #05070f 100%);
+  padding: 120rpx 56rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.halo {
+  position: absolute;
+  border-radius: 9999rpx;
+  filter: blur(8rpx);
+}
+
+.halo-a {
+  width: 460rpx;
+  height: 460rpx;
+  top: -120rpx;
+  left: -100rpx;
+  background: rgba(64, 197, 255, 0.23);
+}
+
+.halo-b {
+  width: 380rpx;
+  height: 380rpx;
+  right: -90rpx;
+  bottom: 40rpx;
+  background: rgba(141, 255, 175, 0.18);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.title {
+  font-size: 84rpx;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.subtitle {
+  font-size: 34rpx;
+  color: #d9e6ff;
+  line-height: 1.5;
+}
+
+.desc {
+  font-size: 28rpx;
+  color: #b3bfd8;
+  margin-bottom: 36rpx;
+}
+
+.cta {
+  height: 96rpx;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #07111d;
+  background: linear-gradient(120deg, #7af4ff, #6effbf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+}
+
+.ghost {
+  height: 82rpx;
+  border-radius: 42rpx;
+  font-size: 26rpx;
+  color: #cfdbf4;
+  border: 1rpx solid rgba(190, 217, 255, 0.5);
+  background: rgba(11, 17, 35, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+}
+
+.gallery-entry {
+  height: 82rpx;
+  border-radius: 42rpx;
+  font-size: 26rpx;
+  color: #d8e5ff;
+  border: 1rpx solid rgba(138, 227, 205, 0.52);
+  background: rgba(13, 28, 38, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+}

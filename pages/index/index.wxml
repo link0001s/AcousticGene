@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="halo halo-a"></view>
+  <view class="halo halo-b"></view>
+
+  <view class="hero">
+    <text class="title">声学基因</text>
+    <text class="subtitle">16 幕盲测，提炼你的 4 维听觉人格</text>
+    <text class="desc">右滑喜欢，左滑跳过，完成后生成专属 7 位 msti-id。</text>
+
+    <button class="cta" bindtap="startTest">开始测试</button>
+
+    <button class="ghost" bindtap="openLatest">查看上次结果</button>
+
+    <button class="gallery-entry" bindtap="openGallery">我的共振图鉴</button>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="flow-bg"></view>
+
+  <view class="top">
+    <text class="progress">{{currentIndex + 1}} / {{total}}</text>
+    <text class="guide">左滑跳过 · 右滑喜欢</text>
+  </view>
+
+  <view class="stage">
+    <view
+      class="card"
+      style="transform: translateX({{cardOffsetX}}px) rotate({{cardRotate}}deg); opacity: {{cardOpacity}}; transition: {{cardTransition}};"
+      bindtouchstart="handleTouchStart"
+      bindtouchmove="handleTouchMove"
+      bindtouchend="handleTouchEnd"
+      bindtouchcancel="handleTouchEnd"
+    >
+      <view
+        wx:if="{{activeDirection === 'left'}}"
+        class="reaction left {{iconPop ? 'pop' : ''}}"
+        style="opacity: {{nopeIconOpacity}};"
+      >💔</view>
+      <view
+        wx:if="{{activeDirection === 'right'}}"
+        class="reaction right {{iconPop ? 'pop' : ''}}"
+        style="opacity: {{likeIconOpacity}};"
+      >❤️</view>
+
+      <text class="label">{{currentIndex + 1}}</text>
+      <text class="title">{{currentAudio.title}}</text>
+      <view class="wave-container">
+        <view
+          wx:for="{{waveHeights}}"
+          wx:key="index"
+          class="wave-bar"
+          style="height: {{item}}%;"
+        ></view>
+      </view>
+
+      <button class="preview" bindtap="togglePreview">
+        {{playing ? '暂停测试' : (currentIndex === 0 ? '开始测试' : '试听片段')}}
+      </button>
+    </view>
+  </view>
+</view>

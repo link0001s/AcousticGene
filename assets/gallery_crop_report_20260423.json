@@ -1,0 +1,392 @@
+[
+  {
+    "file": "emo病友.png",
+    "original": "2350x1792",
+    "output": "2140x1693",
+    "action": "cropped",
+    "reason": "corner",
+    "bbox": [
+      138,
+      62,
+      2274,
+      1751
+    ]
+  },
+  {
+    "file": "一丝尚存的默契.png",
+    "original": "2816x1536",
+    "output": "1943x1162",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      439,
+      212,
+      2378,
+      1370
+    ]
+  },
+  {
+    "file": "世另我.png",
+    "original": "660x1290",
+    "output": "566x1096",
+    "action": "cropped",
+    "reason": "corner",
+    "bbox": [
+      40,
+      98,
+      602,
+      1190
+    ]
+  },
+  {
+    "file": "伪同频搭子.png",
+    "original": "2816x1536",
+    "output": "1900x1221",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      439,
+      153,
+      2335,
+      1370
+    ]
+  },
+  {
+    "file": "信息孤岛.png",
+    "original": "2350x1792",
+    "output": "2140x1690",
+    "action": "cropped",
+    "reason": "corner",
+    "bbox": [
+      132,
+      68,
+      2268,
+      1754
+    ]
+  },
+  {
+    "file": "原声捍卫者.png",
+    "original": "1175x896",
+    "output": "980x792",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      111,
+      75,
+      1087,
+      863
+    ]
+  },
+  {
+    "file": "同床异梦.png",
+    "original": "1175x896",
+    "output": "1008x786",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      113,
+      79,
+      1117,
+      861
+    ]
+  },
+  {
+    "file": "同源异构.png",
+    "original": "1458x908",
+    "output": "1458x756",
+    "action": "cropped",
+    "reason": "corner",
+    "bbox": [
+      0,
+      0,
+      1458,
+      754
+    ]
+  },
+  {
+    "file": "天生宿敌.png",
+    "original": "2816x1536",
+    "output": "2107x1245",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      357,
+      168,
+      2460,
+      1409
+    ]
+  },
+  {
+    "file": "审美隔离.png",
+    "original": "2350x1792",
+    "output": "2142x1692",
+    "action": "cropped",
+    "reason": "corner",
+    "bbox": [
+      132,
+      68,
+      2270,
+      1756
+    ]
+  },
+  {
+    "file": "形式主义同盟.png",
+    "original": "2816x1536",
+    "output": "1898x1162",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      439,
+      212,
+      2333,
+      1370
+    ]
+  },
+  {
+    "file": "心碎乌托邦.png",
+    "original": "2350x1792",
+    "output": "1967x1585",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      214,
+      147,
+      2177,
+      1728
+    ]
+  },
+  {
+    "file": "日夜交替者.png",
+    "original": "2350x1792",
+    "output": "1968x1590",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      214,
+      149,
+      2178,
+      1735
+    ]
+  },
+  {
+    "file": "最佳损友.png",
+    "original": "2350x1792",
+    "output": "2007x1570",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      236,
+      167,
+      2239,
+      1733
+    ]
+  },
+  {
+    "file": "最后的倔强.png",
+    "original": "2816x1536",
+    "output": "1943x1162",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      439,
+      212,
+      2378,
+      1370
+    ]
+  },
+  {
+    "file": "欢喜冤家.png",
+    "original": "1175x896",
+    "output": "1023x797",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      109,
+      71,
+      1128,
+      864
+    ]
+  },
+  {
+    "file": "物种隔离.png",
+    "original": "2816x1536",
+    "output": "1898x1162",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      439,
+      212,
+      2333,
+      1370
+    ]
+  },
+  {
+    "file": "理智与情感.png",
+    "original": "1175x896",
+    "output": "1019x791",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      112,
+      76,
+      1127,
+      863
+    ]
+  },
+  {
+    "file": "白天不懂夜的黑.png",
+    "original": "1175x896",
+    "output": "985x796",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      107,
+      73,
+      1088,
+      865
+    ]
+  },
+  {
+    "file": "精神共振体.png",
+    "original": "2350x1792",
+    "output": "1962x1586",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      218,
+      145,
+      2176,
+      1727
+    ]
+  },
+  {
+    "file": "结构互补.png",
+    "original": "2350x1792",
+    "output": "1973x1581",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      213,
+      151,
+      2182,
+      1728
+    ]
+  },
+  {
+    "file": "老夫老妻.png",
+    "original": "2350x1792",
+    "output": "2028x1578",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      230,
+      153,
+      2254,
+      1727
+    ]
+  },
+  {
+    "file": "薛定谔的缘分.png",
+    "original": "2816x1536",
+    "output": "2108x1246",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      356,
+      167,
+      2460,
+      1409
+    ]
+  },
+  {
+    "file": "虚实交错.png",
+    "original": "1175x896",
+    "output": "1023x796",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      108,
+      72,
+      1127,
+      864
+    ]
+  },
+  {
+    "file": "赛博信徒.png",
+    "original": "1175x896",
+    "output": "980x792",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      110,
+      75,
+      1086,
+      863
+    ]
+  },
+  {
+    "file": "赛博古典学.png",
+    "original": "1175x896",
+    "output": "1019x796",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      110,
+      72,
+      1125,
+      864
+    ]
+  },
+  {
+    "file": "跨服聊天.png",
+    "original": "2816x1536",
+    "output": "2816x1536",
+    "action": "skip",
+    "reason": "border_small",
+    "bbox": [
+      60,
+      70,
+      2759,
+      1535
+    ]
+  },
+  {
+    "file": "跨频道知己.png",
+    "original": "2350x1792",
+    "output": "2032x1581",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      214,
+      150,
+      2242,
+      1727
+    ]
+  },
+  {
+    "file": "躁动联盟.png",
+    "original": "2350x1792",
+    "output": "2035x1584",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      218,
+      153,
+      2249,
+      1733
+    ]
+  },
+  {
+    "file": "频率错位.png",
+    "original": "1175x896",
+    "output": "987x794",
+    "action": "cropped",
+    "reason": "gradient",
+    "bbox": [
+      106,
+      74,
+      1089,
+      864
+    ]
+  }
+]

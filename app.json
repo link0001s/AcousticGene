@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/result/result",
+    "pages/history/history",
+    "pages/gallery/gallery",
+    "pages/galleryDetail/galleryDetail",
+    "pages/test/test"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0b1020",
+    "navigationBarTitleText": "声学基因",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#060813"
+  },
+  "tabBar": {
+    "color": "#7f8fb2",
+    "selectedColor": "#7effd5",
+    "backgroundColor": "#090f1d",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/result/result",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录",
+        "iconPath": "assets/tabbar/history.png",
+        "selectedIconPath": "assets/tabbar/history-active.png"
+      },
+      {
+        "pagePath": "pages/gallery/gallery",
+        "text": "图鉴",
+        "iconPath": "assets/tabbar/gallery.png",
+        "selectedIconPath": "assets/tabbar/gallery-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
