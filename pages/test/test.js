@@ -1,5 +1,6 @@
 const { AUDIO_TRACKS } = require('../../data/audioMock');
 const { computeMSTIFromChoices, generateDNAId } = require('../../utils/algorithm');
+const { resolveStaticAsset } = require('../../utils/staticAsset');
 
 const WAVE_BAR_COUNT = 5;
 const WAVE_INITIAL_HEIGHT = 20;
@@ -44,6 +45,37 @@ Page({
     isAnimating: false,
     playing: false,
     waveHeights: buildFlatWaveHeights(WAVE_INITIAL_HEIGHT),
+  },
+
+  safeResetCardState(extra = {}) {
+    this.setData(Object.assign({
+      cardTransition: 'none',
+      cardOffsetX: 0,
+      cardRotate: 0,
+      cardOpacity: 1,
+      activeDirection: '',
+      likeIconOpacity: 0,
+      nopeIconOpacity: 0,
+      iconPop: false,
+      isAnimating: false,
+      playing: false,
+      waveHeights: buildFlatWaveHeights(WAVE_IDLE_HEIGHT),
+    }, extra));
+  },
+
+  buildResultPayload(nextChoices) {
+    const settlement = computeMSTIFromChoices(nextChoices, this.data.audioList);
+    const featureVector = settlement.vector;
+    const dnaId = generateDNAId(featureVector);
+    return {
+      dnaId,
+      vector: featureVector,
+      msti: settlement.msti,
+      mstiNarrative: settlement.mstiNarrative,
+      mbti: settlement.mbti,
+      choices: nextChoices,
+      updatedAt: Date.now(),
+    };
   },
 
   onLoad() {
@@ -141,7 +173,7 @@ Page({
     }
 
     this.stopWaveMotion(true);
-    this.audioCtx.src = current.path || current.url;
+    this.audioCtx.src = resolveStaticAsset(current.path || current.url);
     this.audioCtx.play();
     this.setData({ playing: true }, () => {
       this.startWaveMotion();
@@ -221,6 +253,20 @@ Page({
     const direction = choice === 1 ? 1 : -1;
     const activeDirection = direction > 0 ? 'right' : 'left';
     const nextChoices = this.data.choices.concat(choice);
+    const isLastQuestion = this.data.currentIndex >= this.data.total - 1;
+
+    if (this.audioCtx) {
+      this.audioCtx.stop();
+    }
+
+    // 最后一题直接结算，避免在跳转失败时卡在“空白背景”状态。
+    if (isLastQuestion) {
+      this.setData({
+        isAnimating: true,
+      });
+      this.moveNext(nextChoices);
+      return;
+    }
 
     this.setData({
       isAnimating: true,
@@ -234,60 +280,81 @@ Page({
       iconPop: true,
     });
 
-    if (this.audioCtx) {
-      this.audioCtx.stop();
-    }
-
     setTimeout(() => {
       this.moveNext(nextChoices);
     }, 250);
   },
 
   moveNext(nextChoices) {
-    const nextIndex = this.data.currentIndex + 1;
+    try {
+      const nextIndex = this.data.currentIndex + 1;
 
-    if (nextIndex >= this.data.total) {
-      const settlement = computeMSTIFromChoices(nextChoices, this.data.audioList);
-      const featureVector = settlement.vector;
-      const dnaId = generateDNAId(featureVector);
-      const payload = {
-        dnaId,
-        vector: featureVector,
-        msti: settlement.msti,
-        mstiNarrative: settlement.mstiNarrative,
-        mbti: settlement.mbti,
+      if (nextIndex >= this.data.total) {
+        const payload = this.buildResultPayload(nextChoices);
+        this.safeResetCardState({
+          choices: nextChoices,
+        });
+
+        wx.setStorageSync('acousticGeneResult', payload);
+        getApp().globalData.latestResult = payload;
+        this.goToResultPage(payload.dnaId);
+        return;
+      }
+
+      this.safeResetCardState({
+        currentIndex: nextIndex,
+        currentAudio: this.data.audioList[nextIndex] || null,
         choices: nextChoices,
-        updatedAt: Date.now(),
-      };
-
-      wx.setStorageSync('acousticGeneResult', payload);
-      getApp().globalData.latestResult = payload;
-
-      wx.switchTab({
-        url: '/pages/result/result',
       });
-      return;
-    }
 
-    this.setData({
-      currentIndex: nextIndex,
-      currentAudio: this.data.audioList[nextIndex],
-      choices: nextChoices,
-      cardTransition: 'none',
-      cardOffsetX: 0,
-      cardRotate: 0,
-      cardOpacity: 1,
-      activeDirection: '',
-      likeIconOpacity: 0,
-      nopeIconOpacity: 0,
-      iconPop: false,
-      isAnimating: false,
-      playing: false,
-      waveHeights: buildFlatWaveHeights(WAVE_IDLE_HEIGHT),
-    }, () => {
       if (nextIndex > 0) {
         this.playCurrentAudio();
       }
+    } catch (error) {
+      console.error('[moveNext] settlement failed', error);
+      this.safeResetCardState({
+        choices: nextChoices,
+      });
+      wx.showToast({
+        title: '结算异常，已重试跳转结果页',
+        icon: 'none',
+      });
+      try {
+        const payload = this.buildResultPayload(nextChoices);
+        wx.setStorageSync('acousticGeneResult', payload);
+        getApp().globalData.latestResult = payload;
+        this.goToResultPage(payload.dnaId);
+      } catch (secondaryError) {
+        console.error('[moveNext] secondary settlement failed', secondaryError);
+      }
+    }
+  },
+
+  goToResultPage() {
+    const baseUrl = '/pages/result/result';
+    // 结果数据通过 storage 读取，避免路由 query 在不同页面类型下触发跳转失败。
+    wx.reLaunch({
+      url: baseUrl,
+      fail: (reLaunchError) => {
+        console.error('[goToResultPage] reLaunch failed', reLaunchError);
+        wx.switchTab({
+          url: baseUrl,
+          fail: (switchError) => {
+            console.error('[goToResultPage] switchTab failed', switchError);
+            wx.redirectTo({
+              url: baseUrl,
+              fail: (redirectError) => {
+                console.error('[goToResultPage] redirectTo failed', redirectError);
+                this.safeResetCardState();
+                wx.showToast({
+                  title: '结果页打开失败，请重试',
+                  icon: 'none',
+                });
+              },
+            });
+          },
+        });
+      },
     });
   },
 

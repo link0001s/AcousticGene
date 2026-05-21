@@ -1,4 +1,5 @@
 const { getRelationCatalog } = require('../../utils/algorithm');
+const { resolveGalleryImageByKey } = require('../../utils/staticAsset');
 
 const allGalleryItems = getRelationCatalog();
 
@@ -25,6 +26,7 @@ Page({
       imageKey: String(item.imageKey || '').trim(),
       title: String(item.title || item.imageKey || '').trim(),
       unlocked: unlockedSet.has(String(item.imageKey || '').trim()),
+      imageSrc: resolveGalleryImageByKey(String(item.imageKey || '').trim(), 'png'),
     }));
 
     this.setData({

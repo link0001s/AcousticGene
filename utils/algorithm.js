@@ -36,25 +36,25 @@ const mstiArchetypes = {
 const mbtiMapping = {
   // E (动感) 对应 E (外倾)；C (舒缓) 对应 I (内倾)
   // X (前卫/复杂) 对应 T (思考/直觉)；L (线性/简单) 对应 F (情感/实感)
-  EPSX: 'ENTP / ESTP (探险家/辩论家)',
-  EPSL: 'ESFP / ESFJ (表演者/执政官)',
-  EPAX: 'ENTJ / ESTJ (指挥官/总经理)',
-  EPAL: 'ENFJ / ENFP (主人公/竞选者)',
+  EPSX: 'ENTP (辩论家)',
+  EPSL: 'ESFP (表演者)',
+  EPAX: 'ENTJ (指挥官)',
+  EPAL: 'ENFJ (主人公)',
 
-  EDSX: 'ENTP / INTP (辩论家/逻辑学家)',
-  EDSL: 'ESTP / ISTP (企业家/鉴赏家)',
-  EDAX: 'ENTJ / INTJ (指挥官/建筑师)',
-  EDAL: 'ESTJ / ISTJ (总经理/物流师)',
+  EDSX: 'INTP (逻辑学家)',
+  EDSL: 'ESTP (企业家)',
+  EDAX: 'INTJ (建筑师)',
+  EDAL: 'ISTJ (物流师)',
 
-  CPSX: 'INTP / INFP (逻辑学家/调停者)',
-  CPSL: 'ISFP / ISFJ (探险家/守卫者)',
-  CPAX: 'INFJ / INTJ (提倡者/建筑师)',
-  CPAL: 'INFP / ISFP (调停者/探险家)',
+  CPSX: 'INFP (调停者)',
+  CPSL: 'ISFJ (守卫者)',
+  CPAX: 'INFJ (提倡者)',
+  CPAL: 'ISFP (探险家)',
 
-  CDSX: 'INTP / INTJ (逻辑学家/建筑师)',
-  CDSL: 'ISTP / ISFP (鉴赏家/探险家)',
-  CDAX: 'INTJ / INFJ (建筑师/提倡者)',
-  CDAL: 'INFP / INFJ (调停者/提倡者)',
+  CDSX: 'INTJ (建筑师)',
+  CDSL: 'ISTP (鉴赏家)',
+  CDAX: 'INFJ (提倡者)',
+  CDAL: 'INFP (调停者)',
 };
 
 const RELATION_ATLAS = {

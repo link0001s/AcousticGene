@@ -1,5 +1,6 @@
 const { decodeDNAId, compareDNA, vectorToMSTI, binarizeVector, getMSTINarrative, getMBTIMapping, generateDNAId, computeMSTIFromChoices } = require('../../utils/algorithm');
 const { AUDIO_TRACKS } = require('../../data/audioMock');
+const { resolveGalleryImageByKey } = require('../../utils/staticAsset');
 
 const MY_HISTORY_KEY = 'my_initiated_history';
 
@@ -78,6 +79,7 @@ Page({
     matchResult: null,
     resultTitle: '',
     resultImageKey: '',
+    resultImageSrc: '',
     bgClass: 'bg50',
   },
 
@@ -160,10 +162,12 @@ Page({
       return;
     }
 
+    const resultImageKey = String(result.imageKey || result.title || result.verdict || '').trim();
     this.setData({
       matchResult: result,
       resultTitle: String(result.title || result.verdict || '').trim(),
-      resultImageKey: String(result.imageKey || result.title || result.verdict || '').trim(),
+      resultImageKey,
+      resultImageSrc: resolveGalleryImageByKey(resultImageKey, 'png'),
       bgClass: this.pickBgClass(result.grade),
     });
 
@@ -188,8 +192,22 @@ Page({
   },
 
   restartTest() {
+    const url = '/pages/test/test';
     wx.redirectTo({
-      url: '/pages/test/test',
+      url,
+      fail: (error) => {
+        console.error('[restartTest] redirectTo failed', error);
+        wx.navigateTo({
+          url,
+          fail: (navigateError) => {
+            console.error('[restartTest] navigateTo failed', navigateError);
+            wx.showToast({
+              title: '测试页加载失败，请重试',
+              icon: 'none',
+            });
+          },
+        });
+      },
     });
   },
 
@@ -242,14 +260,21 @@ Page({
     });
   },
 
-  onShareAppMessage() {
-    const titleText = this.data.matchResult && this.data.matchResult.title
-      ? `我们的声学共振竟然是【${this.data.matchResult.title}】！快来测测你的 MSTI 听觉基因`
-      : `我测出了 ${this.data.msti} 型听觉基因，快来测测你的 MSTI 听觉基因`;
+  onShareAppMessage(res) {
+    const isInviteButton = res && res.from === 'button'
+      && res.target && res.target.dataset
+      && res.target.dataset.shareType === 'invite';
+
+    const titleText = isInviteButton
+      ? `来测测你的 MSTI 听觉基因，看看我们是不是同频共振`
+      : (this.data.matchResult && this.data.matchResult.title
+        ? `我们的声学共振竟然是【${this.data.matchResult.title}】！快来测测你的 MSTI 听觉基因`
+        : `我测出了 ${this.data.msti} 型听觉基因，快来测测你的 MSTI 听觉基因`);
+
     return {
       title: titleText,
-      path: '/pages/result/result',
-      imageUrl: this.data.resultImageKey ? `/assets/gallery/${this.data.resultImageKey}.png` : '',
+      path: '/pages/index/index',
+      imageUrl: this.data.resultImageKey ? resolveGalleryImageByKey(this.data.resultImageKey, 'png') : '',
     };
   },
 });

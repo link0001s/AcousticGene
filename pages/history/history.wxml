@@ -81,7 +81,7 @@
       <view class="detail-image-frame">
         <image
           class="detail-image"
-          src="/assets/gallery/{{currentDetail.imageKey}}.png"
+          src="{{currentDetail.imageSrc}}"
           mode="widthFix"
         />
       </view>

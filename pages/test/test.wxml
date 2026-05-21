@@ -27,7 +27,7 @@
       >❤️</view>
 
       <text class="label">{{currentIndex + 1}}</text>
-      <text class="title">{{currentAudio.title}}</text>
+      <text class="title">{{currentAudio ? currentAudio.title : '正在生成结果...'}}</text>
       <view class="wave-container">
         <view
           wx:for="{{waveHeights}}"

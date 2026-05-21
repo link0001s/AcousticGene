@@ -1,9 +1,9 @@
 {
   "libVersion": "3.15.2",
-  "projectname": "AcousticGene",
+  "projectname": "MSTI测试",
   "condition": {},
   "setting": {
-    "urlCheck": false,
+    "urlCheck": true,
     "coverView": false,
     "lazyloadPlaceholderEnable": false,
     "skylineRenderEnable": false,

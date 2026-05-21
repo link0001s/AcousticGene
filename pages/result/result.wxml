@@ -43,8 +43,8 @@
   <view class="panel match">
     <text class="panel-title">你的msti</text>
     <text class="msti-code">{{msti}}</text>
-    <text class="mbti-profile">对应 MBTI：{{mbtiProfile}}</text>
     <text class="msti-narrative">{{mstiNarrative}}</text>
+    <text class="mbti-profile">对应 MBTI：{{mbtiProfile}}</text>
     <text class="match-tip">输入好友 msti-id，测试你们的共振梯度</text>
 
     <input
@@ -56,16 +56,23 @@
       bindinput="onInputDNA"
     />
 
-    <button class="test-btn" bindtap="testResonance">测试好友共振</button>
+    <view class="action-row">
+      <button class="test-btn" bindtap="testResonance">测试好友共振</button>
+      <button
+        class="invite-btn"
+        open-type="share"
+        data-share-type="invite"
+      >邀请好友测试</button>
+    </view>
 
     <view wx:if="{{matchResult}}" class="result-box">
       <text class="grade">共振梯度：{{matchResult.grade}}%</text>
       <text class="sim">向量相似度：{{matchResult.similarity}}%</text>
       <text class="verdict">{{matchResult.title || matchResult.verdict}}</text>
-      <view wx:if="{{resultImageKey}}" class="result-image-wrap">
+      <view wx:if="{{resultImageSrc}}" class="result-image-wrap">
         <image
           class="result-image"
-          src="/assets/gallery/{{resultImageKey}}.png"
+          src="{{resultImageSrc}}"
           mode="widthFix"
         />
       </view>

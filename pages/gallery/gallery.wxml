@@ -15,7 +15,7 @@
       <view class="media-wrap">
         <image
           class="gallery-image {{item.unlocked ? 'is-unlocked' : 'is-locked'}}"
-          src="/assets/gallery/{{item.imageKey}}.png"
+          src="{{item.imageSrc}}"
           mode="widthFix"
         />
 

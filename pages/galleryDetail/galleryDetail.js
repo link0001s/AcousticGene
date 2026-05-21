@@ -1,4 +1,5 @@
 const { getResonanceDescriptionByTitle, getRelationTitleByImageKey } = require('../../utils/algorithm');
+const { resolveStaticAsset } = require('../../utils/staticAsset');
 
 const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'PNG', 'JPG', 'JPEG'];
 
@@ -21,7 +22,7 @@ function buildImageSources(imageKey) {
   if (!key) {
     return [];
   }
-  return uniqueList(IMAGE_EXTENSIONS.map((ext) => `/assets/gallery/${key}.${ext}`));
+  return uniqueList(IMAGE_EXTENSIONS.map((ext) => resolveStaticAsset(`assets/gallery/${key}.${ext}`)));
 }
 
 Page({

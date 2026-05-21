@@ -5,7 +5,7 @@
     "include": []
   },
   "setting": {
-    "urlCheck": false,
+    "urlCheck": true,
     "es6": true,
     "enhance": true,
     "postcss": true,
@@ -31,7 +31,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.5.4",
-  "appid": "touristappid",
+  "appid": "wxc3fc1680b0db9236",
   "projectname": "AcousticGene",
   "miniprogramRoot": "./",
   "condition": {},

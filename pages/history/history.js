@@ -1,4 +1,5 @@
 const { getRelationTitleByImageKey } = require('../../utils/algorithm');
+const { resolveGalleryImageByKey } = require('../../utils/staticAsset');
 
 const MY_HISTORY_KEY = 'my_initiated_history';
 const FRIEND_HISTORY_KEY = 'friend_initiated_history';
@@ -40,7 +41,8 @@ function normalizeRecord(record, index) {
     similarity: Number(item.similarity || 0),
     timestamp,
     timeText: String(item.timeText || '').trim() || formatDateTime(timestamp),
-    thumbSrc: imageKey ? `/assets/gallery/${imageKey}.png` : '',
+    thumbSrc: imageKey ? resolveGalleryImageByKey(imageKey, 'png') : '',
+    imageSrc: imageKey ? resolveGalleryImageByKey(imageKey, 'png') : '',
   };
 }
 
@@ -118,7 +120,9 @@ Page({
     }
 
     this.setData({
-      currentDetail: Object.assign({}, picked),
+      currentDetail: Object.assign({}, picked, {
+        imageSrc: picked.imageSrc || (picked.imageKey ? resolveGalleryImageByKey(picked.imageKey, 'png') : ''),
+      }),
       showModal: true,
     });
   },
@@ -176,7 +180,7 @@ Page({
     };
 
     if (imageKey) {
-      payload.imageUrl = `/assets/gallery/${imageKey}.png`;
+      payload.imageUrl = resolveGalleryImageByKey(imageKey, 'png');
     }
 
     return payload;
